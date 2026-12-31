@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MALINDOS77 - Slot Demo</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #06152e;
+  color: white;
+}
+header {
+  padding: 22px 15px;
+  text-align: center;
+  background: #092b58;
+  border-bottom: 2px solid #00bfff;
+}
+.logo {
+  font-size: 30px;
+  font-weight: bold;
+  color: #39caff;
+  text-shadow: 0 0 15px #008cff;
+}
+.subtitle { color: #b8dfff; font-size: 13px; }
+.container {
+  max-width: 500px;
+  margin: 25px auto;
+  padding: 18px;
+}
+.card {
+  background: linear-gradient(145deg,#123c70,#071a38);
+  border: 1px solid #168dff;
+  border-radius: 18px;
+  padding: 22px;
+  text-align: center;
+  box-shadow: 0 0 22px #007bff44;
+}
+h2 { color: #48caff; }
+.machine {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  margin: 25px 0;
+}
+.reel {
+  width: 85px;
+  height: 85px;
+  display: grid;
+  place-items: center;
+  font-size: 42px;
+  background: #eaf8ff;
+  color: #071a38;
+  border-radius: 13px;
+  border: 3px solid #35baff;
+}
+button {
+  background: linear-gradient(90deg,#007bff,#00c8ff);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 30px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:disabled { opacity: .6; }
+#result {
+  min-height: 28px;
+  color: #8deaff;
+  font-weight: bold;
+}
+footer {
+  text-align: center;
+  color: #9dbbd9;
+  font-size: 12px;
+  padding: 20px;
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">MALINDOS77</div>
+  <div class="subtitle">FUTURISTIC SLOT DEMO</div>
+</header>
+
+<main class="container">
+  <section class="card">
+    <h2>🎮 SLOT DEMO</h2>
+    <p>Permainan hiburan dengan simbol virtual.</p>
+
+    <div class="machine">
+      <div class="reel" id="r1">⭐</div>
+      <div class="reel" id="r2">💎</div>
+      <div class="reel" id="r3">🚀</div>
+    </div>
+
+    <button id="spin" onclick="play()">MULAI DEMO</button>
+    <p id="result">Tekan tombol untuk mencoba!</p>
+    <p>Jumlah percobaan: <span id="count">0</span></p>
+    <p>Tanpa deposit, taruhan, atau uang asli.</p>
+  </section>
+</main>
+
+<footer>
+  © 2026 MALINDOS77 DEMO
+  <br>Game hiburan menggunakan simbol virtual.
+</footer>
+
+<script>
+let count = 0;
+const symbols = ["⭐","💎","🚀","🎁","🌙","🔷"];
+
+function play() {
+  const button = document.getElementById("spin");
+  button.disabled = true;
+  document.getElementById("result").textContent =
+    "Sedang memutar...";
+
+  let steps = 0;
+  const timer = setInterval(() => {
+    ["r1","r2","r3"].forEach(id => {
+      document.getElementById(id).textContent =
+        symbols[Math.floor(Math.random()*symbols.length)];
+    });
+
+    steps++;
+    if (steps >= 12) {
+      clearInterval(timer);
+      count++;
+      document.getElementById("count").textContent = count;
+
+      const a = document.getElementById("r1").textContent;
+      const b = document.getElementById("r2").textContent;
+      const c = document.getElementById("r3").textContent;
+
+      document.getElementById("result").textContent =
+        a === b && b === c
+        ? "🎉 Tiga simbol sama!"
+        : "Terima kasih sudah mencoba demo!";
+
+      button.disabled = false;
+    }
+  }, 120);
+}
+</script>
+</body>
+</html>
